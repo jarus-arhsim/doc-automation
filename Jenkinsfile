@@ -65,10 +65,6 @@ pipeline {
                         repos.each {
                             echo it
                         }
-
-
-
-
                          repos.each { repo ->
                                 
                                 echo "#################################################"
@@ -76,7 +72,6 @@ pipeline {
                                 echo "#################################################"
                                 
                                 def repoName = repo.tokenize('/').last().replace('.git', '')
-                                
                                 echo "Scanning ${repoName}"
                                 dir(repoName) {
                                     deleteDir()
@@ -88,7 +83,6 @@ pipeline {
                                                     branch: 'main',
                                                     credentialsId: 'jenkins-devops-ci-ssh-key'
                                             )
-
                                         } catch (Exception ex) {
                                             echo "'main' not found. Trying 'master'..."
                                             deleteDir()
@@ -107,23 +101,18 @@ pipeline {
                                                 echo "No markdown files found in ${repoName}"
                                                 return
                                             }
-
                                             markdownFiles.split('\n').each { pom ->
                                             def pomDir = pom.contains("/")
                                                     ? pom.substring(0, pom.lastIndexOf('/'))
                                                     : "."
-
                                             echo "-------------------------------------------"
                                             echo "Scanning .md file"
                                             echo "Repository : ${repoName}"
                                             echo "Module     : ${pomDir}"
                                             echo "-------------------------------------------"
-
-
                                              def pageTitle = "${repoName}-doc-${inc}"
                                                 inc=inc + 1     
                                                 echo "Confluence Page Title set to: ${pageTitle}"
-                        
                                                 env.PAGE_TITLE = pageTitle
                                                 env.CONFLUENCE_URL = 'https://plaza-trial-docs.atlassian.net/wiki'
                                                 env.SPACE_KEY = 'DEV'
@@ -132,17 +121,15 @@ pipeline {
                                                 sh "pandoc '${pom}' -f markdown -t html -o README.html"      
                         
                         
-                                                                            withCredentials([
+                                                withCredentials([
                                                             usernamePassword(
                                                                     credentialsId: 'confluence-creds',
                                                                     usernameVariable: 'CONF_EMAIL',
                                                                     passwordVariable: 'CONF_TOKEN'
                                                             )
                                                     ]) {
-                        
                                                         sh '''
                                                         set -e
-                        
                                                         echo "========================================="
                                                         echo "Searching Confluence Page"
                                                         echo "========================================="
