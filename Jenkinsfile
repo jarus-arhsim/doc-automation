@@ -32,7 +32,7 @@ pipeline {
             steps {
                 script {
                     def inc = 1
-                    def content = readFile('jobs/all.groovy')
+                    def content = readFile('all.groovy')
                     def repos = []
                     boolean insidePipelines = false
 
