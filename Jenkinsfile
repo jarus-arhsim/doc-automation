@@ -122,9 +122,9 @@ pipeline {
                                     inc = inc + 1     
                                     echo "Confluence Page Title set to: ${pageTitle}"
                                     env.PAGE_TITLE = pageTitle
-                                    env.CONFLUENCE_URL = '[plaza-trial-docs.atlassian.net](https://plaza-trial-docs.atlassian.net/wiki)'
-                                    env.SPACE_KEY = 'DEV'
-                                    env.PARENT_PAGE_ID = '11960322'
+                                    env.CONFLUENCE_URL = 'https://surajmishra574619.atlassian.net/wiki'
+                                    env.SPACE_KEY = '~7120208ceee519574f4a69972f053cbc843709'
+                                    env.PARENT_PAGE_ID = '360449'
                                     echo "Converting Markdown to HTML..."
                                     sh "pandoc '${pom}' -f markdown -t html -o README.html"      
 
