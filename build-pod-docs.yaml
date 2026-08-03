@@ -10,7 +10,7 @@ spec:
     runAsUser: 0
   containers:
     - name: default
-      image: ubuntu:22.04
+      image: ubuntu:22.04 
       command:
         - sh
         - c
