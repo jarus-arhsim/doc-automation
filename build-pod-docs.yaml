@@ -12,6 +12,10 @@ spec:
     - name: default
       image: ubuntu:22.04
       command:
+        - sh
+        - c
+        - |
+        - apt-get update && apt-get install -y git
         - cat
       tty: true
       imagePullPolicy: Always
