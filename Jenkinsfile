@@ -139,6 +139,12 @@ pipeline {
                                             set -e
                                             echo "========================================="
                                             echo "Searching Confluence Page"
+
+                                            echo "URL : $CONFLUENCE_URL"
+                                            echo "URL: $CONFLUENCE_URL"
+                                            echo "Space: $SPACE_KEY"
+                                            echo "Title: $PAGE_TITLE"
+
                                             echo "========================================="
 
                                             curl -sf \
@@ -148,12 +154,24 @@ pipeline {
                                               -o search.json \
                                               "$CONFLUENCE_URL/rest/api/content/search"
 
+                                            echo "--- Search Response Content ---"
+                                            cat search.json
+                                            echo "------------------------------"
+
                                             PAGE_ID=$(jq -r '.results[0].id // empty' search.json)
                                             HTML_JSON=$(jq -Rs . README.html)
 
+                                            echo "Found existing PAGE_ID: '$PAGE_ID'"
+
                                             if [ -z "$PAGE_ID" ]; then
 
+                                                echo "========================================="
+                                                echo "Page does not exist. Creating new page..."
+                                                echo "========================================="
+
                                                 echo "Creating new page..."
+
+
 
                                                 jq -n \
                                                     --arg title "$PAGE_TITLE" \
@@ -168,6 +186,8 @@ pipeline {
                                                         body:{storage:{value:$html,representation:"storage"}}
                                                     }' > payload.json
 
+                                                    echo "Payload created for new page. Sending POST request..."
+
                                                 curl -sf \
                                                     --user "$CONF_EMAIL:$CONF_TOKEN" \
                                                     -H "Content-Type: application/json" \
@@ -176,13 +196,20 @@ pipeline {
                                                     -o create.json \
                                                     "$CONFLUENCE_URL/rest/api/content"
 
+                                                    echo "--- Create Response Content ---"
+                                                    cat create.json
+                                                    echo "-------------------------------"
+
                                                 PAGE_ID=$(jq -r '.id' create.json)
 
                                                 echo "PAGE_EXISTS=false" > page.properties
                                                 echo "PAGE_ID=$PAGE_ID" >> page.properties
+                                                echo "New page created successfully with ID: $PAGE_ID"
 
                                             else
-
+                                                echo "========================================="
+                                                echo "Page exists (ID: $PAGE_ID). Fetching version..."
+                                                echo "========================================="
                                                 curl -sf \
                                                     --user "$CONF_EMAIL:$CONF_TOKEN" \
                                                     -o version.json \
@@ -204,6 +231,7 @@ pipeline {
                                                         body:{storage:{value:$html,representation:"storage"}}
                                                     }' > payload.json
 
+                                                echo "Payload created for update. Sending PUT request..."
                                                 HTTP_CODE=$(curl -s \
                                                     --user "$CONF_EMAIL:$CONF_TOKEN" \
                                                     -H "Content-Type: application/json" \
@@ -212,8 +240,9 @@ pipeline {
                                                     -o response.json \
                                                     -w "%{http_code}" \
                                                     "$CONFLUENCE_URL/rest/api/content/$PAGE_ID")
-
+                                                echo "Confluence API HTTP Response Code: $HTTP_CODE"
                                                 if [ "$HTTP_CODE" != "200" ]; then
+                                                    echo "Error updating page! Server response:"
                                                     cat response.json
                                                     exit 1
                                                 fi
