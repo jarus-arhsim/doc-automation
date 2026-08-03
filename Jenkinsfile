@@ -109,6 +109,7 @@ pipeline {
                                 }
 
                                 markdownFiles.split('\n').each { pom ->
+                                    echo "File Name : ${pom}"
                                     def pomDir = pom.contains("/")
                                             ? pom.substring(0, pom.lastIndexOf('/'))
                                             : "."
