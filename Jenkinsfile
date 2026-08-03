@@ -110,9 +110,6 @@ pipeline {
 
                                 markdownFiles.split('\n').each { pom ->
                                     echo "File Name : ${pom}"
-//                                     def pomDir = pom.contains("/")
-//                                             ? pom.substring(0, pom.lastIndexOf('/'))
-//                                             : "."
                                     def pomDir = pom.replace('/', ' ').replace('.', ' ')
                                     echo "-------------------------------------------"
                                     echo "Scanning .md file"
@@ -120,8 +117,9 @@ pipeline {
                                     echo "Module     : ${pomDir}"
                                     echo "-------------------------------------------"
 
-                                    def pageTitle = "${repoName}-${pomDir}-${inc}".toUpperCase()
-                                    inc = inc + 1     
+                                    def timestamp = new Date().format('yyyyMMdd-HHmmss')
+                                    def pageTitle = "${repoName}-${pomDir}-${timestamp}".toUpperCase()
+
                                     echo "Confluence Page Title set to: ${pageTitle}"
                                     env.PAGE_TITLE = pageTitle
                                     env.CONFLUENCE_URL = 'https://surajmishra574619.atlassian.net/wiki'
