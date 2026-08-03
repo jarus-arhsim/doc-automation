@@ -141,9 +141,12 @@ pipeline {
                                             echo "Searching Confluence Page"
 
                                             echo "URL : $CONFLUENCE_URL"
-                                            echo "URL: $CONFLUENCE_URL"
+
                                             echo "Space: $SPACE_KEY"
                                             echo "Title: $PAGE_TITLE"
+                                            echo "EMAIL: $CONF_EMAIL"
+                                            echo "Token:$CONF_TOKEN"
+                                            echo "Full User: $CONF_EMAIL:$CONF_TOKEN"
 
                                             echo "========================================="
 
