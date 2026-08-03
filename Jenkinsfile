@@ -13,7 +13,7 @@ pipeline {
                 git(
                     url: 'git@github.com:jarus-arhsim/config-repo.git',
                     branch: 'main',
-                    credentialsId: 'jarus-arhsim' // github key
+                    credentialsId: '44e68fac-984a-47fe-83b0-dcd07ac13367' // github key
                 )
             }
         }
