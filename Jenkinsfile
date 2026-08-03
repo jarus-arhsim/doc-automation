@@ -110,16 +110,17 @@ pipeline {
 
                                 markdownFiles.split('\n').each { pom ->
                                     echo "File Name : ${pom}"
-                                    def pomDir = pom.contains("/")
-                                            ? pom.substring(0, pom.lastIndexOf('/'))
-                                            : "."
+//                                     def pomDir = pom.contains("/")
+//                                             ? pom.substring(0, pom.lastIndexOf('/'))
+//                                             : "."
+                                    def pomDir = pom.replace('/', ' ').replace('.', ' ')
                                     echo "-------------------------------------------"
                                     echo "Scanning .md file"
                                     echo "Repository : ${repoName}"
                                     echo "Module     : ${pomDir}"
                                     echo "-------------------------------------------"
 
-                                    def pageTitle = "${repoName}-${pomDir}-${inc}"
+                                    def pageTitle = "${repoName}-${pomDir}-${inc}".toUpperCase()
                                     inc = inc + 1     
                                     echo "Confluence Page Title set to: ${pageTitle}"
                                     env.PAGE_TITLE = pageTitle
