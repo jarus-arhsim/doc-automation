@@ -118,7 +118,7 @@ pipeline {
                                     echo "Module     : ${pomDir}"
                                     echo "-------------------------------------------"
 
-                                    def pageTitle = "${repoName}-doc-${inc}"
+                                    def pageTitle = "${repoName}-${pomDir}-${inc}"
                                     inc = inc + 1     
                                     echo "Confluence Page Title set to: ${pageTitle}"
                                     env.PAGE_TITLE = pageTitle
