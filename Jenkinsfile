@@ -117,8 +117,7 @@ pipeline {
                                     echo "Module     : ${pomDir}"
                                     echo "-------------------------------------------"
 
-                                    def timestamp = new Date().format('yyyyMMdd-HHmmss')
-                                    def pageTitle = "${repoName}-${pomDir}-${timestamp}".toUpperCase()
+                                    def pageTitle = "${repoName}-${pomDir}".toUpperCase()
 
                                     echo "Confluence Page Title set to: ${pageTitle}"
                                     env.PAGE_TITLE = pageTitle
@@ -139,15 +138,11 @@ pipeline {
                                             set -e
                                             echo "========================================="
                                             echo "Searching Confluence Page"
-
                                             echo "URL : $CONFLUENCE_URL"
-
                                             echo "Space: $SPACE_KEY"
                                             echo "Title: $PAGE_TITLE"
                                             echo "EMAIL: $CONF_EMAIL"
                                             echo "Token:$CONF_TOKEN"
-                                            echo "Full User: $CONF_EMAIL:$CONF_TOKEN"
-
                                             echo "========================================="
 
                                             curl -sf \
